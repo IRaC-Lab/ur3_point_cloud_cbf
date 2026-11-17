@@ -1,0 +1,36 @@
+# ROS 2 / colcon build products
+build/
+install/
+log/
+logs/
+ur3_cbf_logs/
+
+# Python / editor caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.vscode/
+.idea/
+
+# Recorded runs and platform-specific inference binaries
+*.csv
+*.bag
+*.db3
+*.mcap
+*.engine
+*.plan
+*.onnx
+*.pt
+*.zip
+.DS_Store
+Thumbs.db
+
+# Machine-specific camera calibration (copy from example)
+**/config/camera_setup.local.yaml
+
+# Untracked local machine overrides
+local_config/

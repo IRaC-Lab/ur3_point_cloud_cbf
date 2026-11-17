@@ -1,0 +1,72 @@
+human_robot_distance:
+  ros__parameters:
+    cloud_topic: /person_point_cloud_voxel_050mm
+    joint_topic: /joint_states
+    base_frame: base_link
+
+    # Same sphere YAML as the controller; resolved to one absolute path
+    # in pick_place_human_cbf.launch.py. Do not maintain a second hardcoded list.
+    collision_sphere_config: "ur3_collision_spheres.yaml"
+    carried_object_topic: "/carried_object_active"
+
+    minimum_cloud_points: 10
+    max_cloud_age: 0.50
+
+    # ----------------------------------------------------------
+    # Closest-point local-region velocity estimation
+    # ----------------------------------------------------------
+
+    # 계산된 사람 속도의 최대 허용값 [m/s]
+    max_human_speed: 1.8
+
+    # Local-region 속도에 적용하는 1차 저역통과 필터 계수
+    velocity_alpha: 0.25
+
+    # 현재 closest human point 주변에서
+    # 속도 계산에 사용할 local region 반경 [m]
+    local_velocity_radius: 0.05
+
+    # Local region 안에 이 개수보다 point가 적으면
+    # closest point 기준 가장 가까운 N개 point를 사용
+    minimum_local_velocity_points: 10
+
+    # 필터링된 속도 크기가 이 값보다 작으면
+    # point cloud noise로 간주하여 0으로 처리 [m/s]
+    velocity_deadband: 0.02
+
+    # ----------------------------------------------------------
+    # Closest-point position One Euro Filter
+    # ----------------------------------------------------------
+
+    # 정지 또는 저속 상태에서 적용되는 기본 cutoff frequency [Hz]
+    # 낮을수록 좌표가 더 부드러워지지만 지연이 커진다.
+    position_filter_min_cutoff: 1.0
+
+    # 좌표 변화 속도가 커질 때 cutoff frequency를 증가시키는 계수
+    # 클수록 빠른 움직임을 더 빠르게 따라간다.
+    position_filter_beta: 0.5
+
+    # 좌표 변화 속도(derivative)에 적용하는
+    # low-pass filter cutoff frequency [Hz]
+    position_filter_d_cutoff: 1.0
+
+    # ----------------------------------------------------------
+    # Distance scaling
+    # ----------------------------------------------------------
+
+    # CBF-QP가 속도를 제어하므로
+    # 별도 거리 기반 속도 스케일링은 사용하지 않는다.
+    enable_distance_scaling: false
+
+    stop_distance: 0.30
+    slow_distance: 1.00
+
+    # 사람 point cloud가 일시적으로 검출되지 않을 때
+    # 별도 거리 스케일링으로 정지시키지 않는다.
+    move_when_no_detection: true
+
+    # ----------------------------------------------------------
+    # Visualization
+    # ----------------------------------------------------------
+
+    marker_topic: /human_robot_distance_markers

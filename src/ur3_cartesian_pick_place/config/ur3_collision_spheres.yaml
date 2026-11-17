@@ -1,0 +1,100 @@
+collision_spheres:
+  - name: upper_arm_01
+    link_index: 2
+    radius: 0.042
+    local_offset: [0.199793, 0.01, 0.115]
+
+  - name: upper_arm_02
+    link_index: 2
+    radius: 0.036
+    local_offset: [0.121825, 0.0, 0.12]
+
+  - name: upper_arm_03
+    link_index: 2
+    radius: 0.042
+    local_offset: [0.043857, 0.0, 0.12]
+
+  - name: upper_arm_03_copy
+    link_index: 2
+    radius: 0.042
+    local_offset: [-0.001143, 0.0, 0.14]
+
+  - name: upper_arm_03_copy_copy
+    link_index: 2
+    radius: 0.038
+    local_offset: [-0.001143, 0.0, 0.06]
+
+  - name: forearm_01
+    link_index: 3
+    radius: 0.034
+    local_offset: [0.174865, 0.005, 0.03]
+
+  - name: forearm_02
+    link_index: 3
+    radius: 0.036
+    local_offset: [0.106625, 0.0, 0.025]
+
+  - name: forearm_03
+    link_index: 3
+    radius: 0.036
+    local_offset: [0.038385, 0.0, 0.03]
+
+  - name: wrist_1
+    link_index: 4
+    radius: 0.036
+    local_offset: [-0.005, -0.091175, 0.0]
+
+  - name: wrist_2
+    link_index: 5
+    radius: 0.038
+    local_offset: [0.005, 0.087675, 0.0]
+
+  - name: wrist_3
+    link_index: 6
+    radius: 0.038
+    local_offset: [0.0, 0.0, -0.095045]
+
+  - name: tool_flange
+    link_index: 6
+    radius: 0.040
+    local_offset: [0.0, 0.0, -0.04819]
+
+  - name: gripper_base
+    link_index: 6
+    radius: 0.048
+    local_offset: [0.0, 0.0, 0.005]
+
+  - name: gripper_mid
+    link_index: 6
+    radius: 0.050
+    local_offset: [0.0, 0.0, 0.055]
+
+  - name: gripper_front
+    link_index: 6
+    radius: 0.048
+    local_offset: [0.0, 0.0, 0.120]
+
+  # -------- Payload: three calibrated carried-object spheres --------
+  # Centers are link-6-local coordinates, not TCP-relative coordinates.
+  # Current +Z centers: 0.206667, 0.255000, 0.303333 m; radius: 0.056 m.
+  # Their axial sphere envelope is approximately 0.150667 .. 0.359333 m.
+  # The 145 x 80 x 60 mm box motivated the 0.056 m radius; the offsets
+  # below are the supplied final calibration and are not recomputed here.
+  # Activate these spheres according to the controller's carrying state.
+  - name: payload_01
+    group: carried_object
+    link_index: 6
+    radius: 0.056
+    local_offset: [0.0, 0.0, 0.206667]
+
+  - name: payload_02
+    group: carried_object
+    link_index: 6
+    radius: 0.056
+    local_offset: [0.0, 0.0, 0.255000]
+
+  - name: payload_03
+    group: carried_object
+    link_index: 6
+    radius: 0.056
+    local_offset: [0.0, 0.0, 0.303333]

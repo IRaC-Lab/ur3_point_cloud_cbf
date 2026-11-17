@@ -1,0 +1,185 @@
+ur3_pick_place_old_avoidance_cbf_controller:
+  ros__parameters:
+    # ---------- Pick & Place only ----------
+    control_rate: 50.0
+    cartesian_kp: 1.0
+    orientation_kp: 1.5
+    max_linear_speed: 0.07
+    max_angular_speed: 0.35
+    max_joint_speed: 0.20
+    max_joint_acceleration: 1.2
+    position_tolerance: 0.008
+    # Intermediate waypoint tolerances: XY radius and asymmetric Z error [m].
+    # Z error is actual Z minus target Z. PICK/PLACE contact uses the
+    # independent contact_position_tolerance setting below.
+    lift_xy_tolerance: 0.003
+    lift_z_below_tolerance: 0.002
+    lift_z_above_tolerance: 0.010
+    pre_place_xy_tolerance: 0.003
+    pre_place_z_below_tolerance: 0.002
+    pre_place_z_above_tolerance: 0.010
+    orientation_tolerance: 0.06
+    dls_lambda: 0.02
+
+    # ---------- OSCBF-inspired whole-Jacobian singularity CBF ----------
+    # mu(q) = |det(J_TCP(q))|, where J is the 6x6 geometric Jacobian.
+    # h_sing = sqrt(det(J)^2 + 1e-16) / mu_min - 1; enforce dot(h)+gamma*h >= 0.
+    # These are INITIAL TEST SETTINGS, not a certified safety boundary.
+    # If the starting q already has mu < mu_min, controller may hold position.
+    singularity_cbf_enabled: true
+    singularity_manipulability_min: 0.0005
+    singularity_cbf_gamma: 2.0
+    # Relaxed QP permits slack; veto predicted worsening threshold crossings.
+    singularity_command_guard_enabled: true
+    singularity_command_lookahead_s: 0.10
+
+    gripper_close_dwell: 1.5
+    gripper_open_dwell: 1.5
+
+    tcp_offset_xyz: [0.0, 0.0, 0.160]
+    target_orientation_xyzw:
+      [0.995350, 0.090727, 0.016854, -0.027615]
+
+    # Calibrated PICK target positions in base_link [m]; PLACE adds release height.
+    point_a: [0.2480, 0.3875, 0.1896]
+    point_b: [-0.2150, 0.3875, 0.1896]
+
+    # Endpoint-specific approach heights for PRE_PICK / RETREAT.
+    point_a_approach_height: 0.025
+    point_b_approach_height: 0.025
+
+    # Lift the carried object clearly above the table before translating.
+    # A has more kinematic room; B is close to the straight-elbow limit.
+    point_a_lift_height: 0.025
+    point_b_lift_height: 0.025
+
+    # Retained transfer parameters. The current state machine moves directly
+    # from LIFT to PRE_PLACE; it has no TRANSFER state or inward waypoint.
+    transfer_height: 0.025
+    transfer_inward_offset: 0.030
+    transfer_blend_radius: 0.015
+
+    # At the destination, stay slightly above the calibrated contact height.
+    # The gripper opens about 5 mm high, so the object is released without
+    # pressing on the work table.
+    pre_place_height: 0.025
+    place_release_height: 0.005
+
+    # PICK/PLACE convergence threshold.
+    contact_position_tolerance: 0.005
+    repeat: true
+
+    velocity_command_topic:
+      /forward_velocity_controller/commands
+
+    # ---------- Robotiq socket ----------
+    gripper_ip: "192.168.0.60"
+    gripper_port: 63352
+    gripper_speed: 255
+    gripper_force: 100
+    gripper_open_position: 0
+    gripper_close_position: 255
+    gripper_socket_timeout: 1.0
+    activate_gripper_on_startup: true
+
+    # ==========================================================
+    # Human position/velocity from human_robot_distance:
+    # /obstacle_position is the filtered local-cloud representative;
+    # /obstacle_velocity is the local-region velocity estimate.
+    # ==========================================================
+
+    # Legacy geometry knobs are kept for compatibility. Both are zero:
+    # the input is a point-cloud-derived representative, not a body capsule.
+    # Each robot sphere uses that same representative in the current CBF.
+    obstacle_radius: 0.0
+    capsule_half_height: 0.0
+    margin: 0.04
+    gamma: 1.0
+    activation_distance: 0.30
+    max_obstacle_age: 0.15
+
+    # Original release logic
+    avoidance_pass_margin: 0.03
+    avoidance_release_margin: 0.05
+    avoidance_receding_speed: 0.01
+    max_avoidance_duration: 3.0
+
+    # Original tangent avoidance
+    avoid_speed: 0.045
+    dls_damping: 0.05
+    body_avoid_direction: [0.0, -1.0, 0.0]
+    closing_speed_reference: 0.12
+
+    # Original relaxed CBFpy QP
+    slack_weight: 20000.0
+    regularization: 0.001
+    startup_hold: 2.0
+
+    # ---------- Collision-sphere model ----------
+    # Relative paths are resolved from this package's config/ directory.
+    collision_sphere_config: "ur3_collision_spheres.yaml"
+
+    # Carried-object status shared with the minimum-distance node.
+    carried_object_topic: "/carried_object_active"
+
+    # During LIFT / PRE_PLACE protect the attached box against the table.
+    # In PLACE, authorize intentional touchdown ONLY near destination XY
+    # (and only if no active human avoidance). No table exclusion elsewhere.
+    object_place_contact_xy_tolerance: 0.020
+
+    # Conservative additional guard against a velocity command that would
+    # further penetrate the work table despite soft CBF QP relaxation.
+    object_table_command_guard_enabled: true
+    object_table_guard_lookahead_s: 0.10
+
+    # ---------- Local UR3 mounting base-plate CBF ----------
+    # Finite 0.50 m x 0.50 m plate centered on base_link.
+    # The excluded central mounting region has radius 0.095 m.
+    base_plate_cbf_enabled: true
+    base_plate_height: 0.0
+    base_plate_size_x: 0.50
+    base_plate_size_y: 0.50
+    base_mount_radius: 0.095
+    base_plate_margin: 0.010
+    base_plate_activation_distance: 0.08
+    base_plate_gamma: 1.0
+
+    # ---------- Work-table CBF ----------
+    # Measured table: 0.91 m (x) x 0.61 m (y).
+    # Surface is level with the robot mounting-plate surface.
+    # Assumption for initial setup: table begins at y=+0.25 m, directly
+    # in front of the current 0.50 m base plate, so center_y=0.555 m.
+    work_table_cbf_enabled: true
+    work_table_height: 0.000
+    work_table_size_x: 0.910
+    work_table_size_y: 0.610
+    work_table_center_x: 0.0
+    work_table_center_y: 0.555
+    work_table_margin: 0.010
+    work_table_gamma: 1.0
+
+    # This exclusion list applies to robot spheres only. Carried-object
+    # spheres receive work-table CBF in transport, independently of this.
+    work_table_excluded_spheres: ['__none__']
+
+
+    # ----------------------------------------------------------
+    # Latency diagnostics (control behavior is unchanged)
+    # ----------------------------------------------------------
+    latency_measure_samples: 0
+    latency_log_every: 50
+    latency_safety_only: false
+    latency_event_only: false
+    latency_trigger_h: -1.0
+    latency_release_hysteresis: 0.05
+
+    latency_robot_response_enabled: true
+    latency_robot_command_delta_threshold: 0.003
+    latency_robot_velocity_change_threshold: 0.003
+    latency_robot_response_fraction: 0.10
+    latency_robot_response_timeout: 0.30
+    latency_robot_log_every: 10
+
+    marker_frame: base_link
+    marker_topic: /cbf_controller_markers
+    show_safe_region: true

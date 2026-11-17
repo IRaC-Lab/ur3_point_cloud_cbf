@@ -1,0 +1,16 @@
+# Example from the original UR3 + dual-D435 experimental installation.
+# IMPORTANT: These extrinsics and serial numbers are NOT universal.
+# Copy this to camera_setup.local.yaml (ignored by Git), calibrate both cameras
+# relative to the robot, and set UR3_CAMERA_CONFIG to your local YAML path.
+# Frame names must match your UR/RealSense TF tree and point-cloud output.
+parent_frame: base
+camera1:
+  serial_no: "920312072876"
+  child_frame: camera1_color_optical_frame
+  translation_xyz: [-0.481806, 0.989606, 1.146273]
+  rotation_xyzw: [-0.181844, 0.774186, -0.584559, 0.160811]
+camera2:
+  serial_no: "920312072654"
+  child_frame: camera2_color_optical_frame
+  translation_xyz: [-0.710031, 1.012361, 1.127877]
+  rotation_xyzw: [-0.099133, 0.775629, -0.613160, 0.112284]
