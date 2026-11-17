@@ -143,11 +143,10 @@ ros2 pkg prefix realsense2_camera
 
 ### 3.1 Clone
 
-Replace `OWNER/REPOSITORY` with the actual GitHub repository. The directory name below is **an example, not a hard-coded requirement**.
 
 ```bash
 cd ~
-git clone https://github.com/OWNER/REPOSITORY.git ur3_point_cloud_cbf_ws
+git clone https://github.com/IRaC-Lab/ur3_point_cloud_cbf.git ur3_point_cloud_cbf_ws
 cd ur3_point_cloud_cbf_ws
 source /opt/ros/humble/setup.bash
 # If created in Section 2.3:

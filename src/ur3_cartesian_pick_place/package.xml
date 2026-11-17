@@ -3,7 +3,7 @@
   <name>ur3_cartesian_pick_place</name>
   <version>0.0.1</version>
   <description>UR3 Cartesian velocity Pick and Place with Robotiq 2F-85.</description>
-  <maintainer email="user@example.com">user</maintainer>
+  <maintainer email="mek1226@kumoh.ac.kr">user</maintainer>
   <license>Apache-2.0</license>
 
   <buildtool_depend>ament_python</buildtool_depend>
