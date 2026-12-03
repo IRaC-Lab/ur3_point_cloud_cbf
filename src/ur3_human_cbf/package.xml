@@ -3,7 +3,7 @@
   <name>ur3_human_cbf</name>
   <version>0.6.0</version>
   <description>RealSense/YOLO human point clouds and UR3 sphere-distance estimation.</description>
-  <maintainer email=" wlsqhfk03@kumoh.ac.kr">user</maintainer>
+  <maintainer email="wlsqhfk03@kumoh.ac.kr">user</maintainer>
   <license>Apache-2.0</license>
   <buildtool_depend>ament_python</buildtool_depend>
   <exec_depend>rclpy</exec_depend>

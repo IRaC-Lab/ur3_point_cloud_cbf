@@ -1,0 +1,12 @@
+numpy==1.26.4
+scipy==1.11.4
+opencv-python==4.11.0.86
+open3d==0.20.0
+torch==2.8.0
+torchvision==0.23.0
+ultralytics==8.3.200
+onnx==1.17.0
+jax==0.4.30
+jaxlib==0.4.30
+cbfpy==0.1.0
+qpax==0.1.4
